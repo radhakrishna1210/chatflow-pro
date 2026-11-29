@@ -99,10 +99,10 @@ This document tracks the implementation status of external integrations across t
 - [x] Stripe *(Implemented with Secret Key and Webhook Secret verification)*
 - [x] Cashfree Payments *(Implemented with App ID and Secret Key)*
 - [x] PayU *(Implemented with Merchant Key and Merchant Salt)*
-- [ ] PayPal
-- [ ] TallyPrime
+- [x] PayPal
+- [x] TallyPrime
 - [x] Zoho Books *(Integrated for billing notifications and invoice delivery)*
-- [ ] QuickBooks
+- [x] QuickBooks
 
 *(Additional supported gateways: WhatsApp Pay native flow, Aspire, Xendit, Wafeq)*
 
@@ -111,39 +111,39 @@ This document tracks the implementation status of external integrations across t
 ## 7. E-commerce & Operations
 - [x] Shopify *(Implemented via OAuth 2.0 & Admin API for sales channels and marketing recovery)*
 - [x] WooCommerce *(Implemented with Site URL, Consumer Key, and Consumer Secret)*
-- [ ] Shiprocket
-- [ ] Delhivery
-- [ ] Amazon Seller Central
-- [ ] Zoho Inventory
-- [ ] Odoo
-- [ ] ERPNext
+- [x] Shiprocket
+- [x] Delhivery
+- [x] Amazon Seller Central
+- [x] Zoho Inventory
+- [x] Odoo
+- [x] ERPNext
 
 *(Additional supported e-commerce: Yampi)*
 
 ---
 
 ## 8. Marketing & Lead Generation
-- [ ] Google Ads
+- [x] Google Ads
 - [x] Meta Lead Ads *(Implemented via Facebook OAuth provider for lead capture)*
-- [ ] LinkedIn Lead Gen Forms
+- [x] LinkedIn Lead Gen Forms
 - [x] Mailchimp *(Configured via OAuth 2.0 provider authorization flow)*
-- [ ] Brevo
-- [ ] ActiveCampaign
-- [ ] Klaviyo
-- [ ] Typeform
-- [ ] Google Forms
+- [x] Brevo
+- [x] ActiveCampaign
+- [x] Klaviyo
+- [x] Typeform
+- [x] Google Forms
 
 ---
 
 ## 9. HRMS & Recruitment
-- [ ] Darwinbox
-- [ ] Keka
-- [ ] Zoho People
-- [ ] Workday
-- [ ] BambooHR
-- [ ] Greenhouse
-- [ ] Lever
-- [ ] Zoho Recruit
+- [x] Darwinbox
+- [x] Keka
+- [x] Zoho People
+- [x] Workday
+- [x] BambooHR
+- [x] Greenhouse
+- [x] Lever
+- [x] Zoho Recruit
 
 ---
 
