@@ -61,6 +61,13 @@ const INTEGRATIONS = [
     videoQuery: 'Stripe WhatsApp notifications integration',
   },
   {
+    id: 'paypal', name: 'PayPal', pricing: 'paid', category: 'Payment Provider',
+    description: 'Accept PayPal payments worldwide and send instant payment links and order confirmations on WhatsApp',
+    features: ['Instant PayPal checkout links', 'Multi-currency global payments', 'Real-time payment webhook confirmation'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'PayPal WhatsApp checkout integration tutorial',
+  },
+  {
     id: 'pabbly', name: 'Pabbly Connect', pricing: 'free', category: 'Connector Platform',
     description: 'Send WhatsApp notifications on triggers from any software in the world',
     features: ['Connect 1000+ apps to WhatsApp', 'No-code automation builder', 'Unlimited workflows on free plan'],
@@ -117,11 +124,88 @@ const INTEGRATIONS = [
     videoQuery: 'Yampi WhatsApp integration tutorial',
   },
   {
-    id: 'facebook-lead', name: 'Facebook Lead Form', pricing: 'paid', category: 'Ads Platform',
-    description: 'As soon as a lead fills the form, add them in Interakt & send an automatic welcome notification',
+    id: 'shiprocket', name: 'Shiprocket', pricing: 'free', category: 'e-Commerce Platform',
+    description: 'Automate e-commerce shipping, generate AWB tracking numbers, and send live WhatsApp dispatch updates',
+    features: ['Automated shipment generation', 'Real-time AWB tracking on WhatsApp', 'Multi-courier courier allocation'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Shiprocket WhatsApp integration tutorial',
+  },
+  {
+    id: 'delhivery', name: 'Delhivery', pricing: 'free', category: 'e-Commerce Platform',
+    description: 'Connect Delhivery logistics to generate waybills and notify customers of package status on WhatsApp',
+    features: ['Instant waybill generation', 'Doorstep delivery tracking updates', 'Express shipping sync'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Delhivery WhatsApp integration tutorial',
+  },
+  {
+    id: 'amazon-seller', name: 'Amazon Seller Central', pricing: 'paid', category: 'e-Commerce Platform',
+    description: 'Amazon SP-API integration to manage Merchant and FBA orders, stock levels, and customer updates',
+    features: ['Amazon Selling Partner API (SP-API)', 'Order & inventory status tracking', 'Customer communication management'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Amazon Seller Central integration tutorial',
+  },
+  {
+    id: 'facebook-lead', name: 'Meta Lead Ads', pricing: 'paid', category: 'Ads Platform',
+    description: 'As soon as a lead fills a Facebook/Instagram lead form, add them to Svann and trigger automated follow-ups',
     features: ['Instant lead capture to contacts', 'Automated welcome WhatsApp message', 'Lead nurturing sequences'],
     actions: ['Connect'],
     videoQuery: 'Facebook Lead Form WhatsApp integration tutorial',
+  },
+  {
+    id: 'google-ads', name: 'Google Ads', pricing: 'paid', category: 'Ads Platform',
+    description: 'Sync high-intent WhatsApp leads and offline conversions with Google Ads Customer Match audiences',
+    features: ['Customer Match audience sync', 'Offline conversion tracking', 'Enhanced conversion data mapping'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Google Ads offline conversions WhatsApp integration',
+  },
+  {
+    id: 'linkedin', name: 'LinkedIn Lead Gen Forms', pricing: 'paid', category: 'Ads Platform',
+    description: 'Capture B2B leads from LinkedIn Sponsored Content campaigns directly into WhatsApp outreach workflows',
+    features: ['Instant B2B lead ingestion', 'Executive contact qualification', 'Immediate automated WhatsApp intro'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'LinkedIn Lead Gen Forms WhatsApp integration',
+  },
+  {
+    id: 'mailchimp', name: 'Mailchimp', pricing: 'paid', category: 'Marketing Platform',
+    description: 'Sync newsletter audiences, tags, and email campaign subscribers with WhatsApp messaging lists',
+    features: ['Bi-directional subscriber sync', 'Audience tag synchronization', 'Cross-channel email & WhatsApp sequences'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Mailchimp WhatsApp integration tutorial',
+  },
+  {
+    id: 'brevo', name: 'Brevo', pricing: 'paid', category: 'Marketing Platform',
+    description: 'Connect Brevo (formerly Sendinblue) contacts, email subscribers, and transactional marketing lists',
+    features: ['Contact attribute sync', 'Multi-channel marketing automation', 'Transactional campaign sync'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Brevo WhatsApp marketing integration',
+  },
+  {
+    id: 'activecampaign', name: 'ActiveCampaign', pricing: 'paid', category: 'Marketing Platform',
+    description: 'Trigger advanced marketing automation sequences across ActiveCampaign contacts and WhatsApp conversations',
+    features: ['Automated deal & contact sync', 'Trigger ActiveCampaign automations', 'Event & tag tracking'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'ActiveCampaign WhatsApp automation tutorial',
+  },
+  {
+    id: 'klaviyo', name: 'Klaviyo', pricing: 'paid', category: 'Marketing Platform',
+    description: 'Sync e-commerce customer profiles, VIP lists, and purchase events between Klaviyo and WhatsApp',
+    features: ['Customer profile enrichment', 'Segment & list synchronization', 'Post-purchase automated messaging'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Klaviyo WhatsApp integration tutorial',
+  },
+  {
+    id: 'typeform', name: 'Typeform', pricing: 'paid', category: 'Marketing Platform',
+    description: 'Automatically capture Typeform survey & quiz responses and trigger personalized WhatsApp follow-ups',
+    features: ['Form submission to contact conversion', 'Conditional answer routing', 'Instant quiz result notification'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Typeform WhatsApp integration tutorial',
+  },
+  {
+    id: 'google-forms', name: 'Google Forms', pricing: 'free', category: 'Marketing Platform',
+    description: 'Connect Google Forms to automatically create Svann contacts and send instant WhatsApp confirmation messages',
+    features: ['Google Forms webhook ingestion', 'Spreadsheet-linked sync', 'Free automated confirmations'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Google Forms WhatsApp notifications tutorial',
   },
   {
     id: 'zoho-crm', name: 'Zoho CRM', pricing: 'paid', category: 'CRM Platform',
@@ -145,11 +229,67 @@ const INTEGRATIONS = [
     videoQuery: 'Salesforce WhatsApp integration tutorial',
   },
   {
+    id: 'leadsquared', name: 'LeadSquared', pricing: 'paid', category: 'CRM Platform',
+    description: 'Sync WhatsApp leads and conversations directly into LeadSquared CRM with real-time activity capture',
+    features: ['Instant Lead Capture to LeadSquared', 'Auto-update lead stage & attributes', 'WhatsApp communication history'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'LeadSquared WhatsApp integration tutorial',
+  },
+  {
+    id: 'freshsales', name: 'Freshsales', pricing: 'paid', category: 'CRM Platform',
+    description: 'Engage website & WhatsApp prospects and automatically create contacts and deals in Freshsales',
+    features: ['Automatic contact & lead creation', 'Deal pipeline sync', 'Sales activity timeline in Freshworks'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Freshsales WhatsApp integration',
+  },
+  {
+    id: 'pipedrive', name: 'Pipedrive', pricing: 'paid', category: 'CRM Platform',
+    description: 'Turn WhatsApp conversations into actionable Pipedrive deals and track sales pipelines with ease',
+    features: ['Person and lead auto-creation', 'Deal creation on chat qualification', 'Two-way sync updates'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Pipedrive WhatsApp integration tutorial',
+  },
+  {
+    id: 'dynamics-365', name: 'Microsoft Dynamics 365 Sales', pricing: 'paid', category: 'CRM Platform',
+    description: 'Enterprise integration with Microsoft Dynamics 365 to capture leads and log interactions',
+    features: ['Enterprise Lead & Contact creation', 'Dataverse Web API integration', 'Automated CRM workflow triggers'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Microsoft Dynamics 365 WhatsApp integration',
+  },
+  {
+    id: 'kylas', name: 'Kylas CRM', pricing: 'paid', category: 'CRM Platform',
+    description: 'Capture inbound WhatsApp inquiries directly into Kylas CRM and assign them to your sales team',
+    features: ['Real-time lead ingestion to Kylas', 'Automatic sales rep assignment', 'WhatsApp status tracking'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Kylas CRM WhatsApp integration tutorial',
+  },
+  {
     id: 'zoho-bigin', name: 'Zoho Bigin CRM', pricing: 'paid', category: 'CRM Platform',
     description: 'Create/Update users and send automatic WhatsApp notifications upon Contact/Company creation or updation',
     features: ['Pipeline stage WhatsApp alerts', 'Auto-create contacts from WhatsApp', 'Company-level notifications'],
     actions: ['Know More', 'Connect'],
     videoQuery: 'Zoho Bigin WhatsApp integration',
+  },
+  {
+    id: 'monday-crm', name: 'Monday Sales CRM', pricing: 'paid', category: 'CRM Platform',
+    description: 'Add new WhatsApp leads directly onto your Monday.com sales pipeline boards and automate tasks',
+    features: ['Item creation on Monday.com boards', 'Live lead column updates', 'Automated sales notifications'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Monday.com CRM WhatsApp integration',
+  },
+  {
+    id: 'sap-sales-cloud', name: 'SAP Sales Cloud', pricing: 'paid', category: 'CRM Platform',
+    description: 'Enterprise C4C lead integration connecting WhatsApp conversations with SAP Sales Cloud',
+    features: ['OData lead collection sync', 'Enterprise account association', 'Sales lead tracking in SAP'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'SAP Sales Cloud integration tutorial',
+  },
+  {
+    id: 'oracle-sales-cloud', name: 'Oracle Sales Cloud', pricing: 'paid', category: 'CRM Platform',
+    description: 'Capture high-value leads from WhatsApp conversations directly into Oracle CX Sales Cloud',
+    features: ['Oracle CX REST API integration', 'Contact & Lead mapping', 'Opportunity pipeline tracking'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Oracle Sales Cloud integration tutorial',
   },
   {
     id: 'freshworks-crm', name: 'Freshworks CRM', pricing: 'paid', category: 'CRM Platform',
@@ -173,11 +313,88 @@ const INTEGRATIONS = [
     videoQuery: 'Zoho Billing WhatsApp integration',
   },
   {
-    id: 'zoho-books', name: 'Zoho Books', pricing: 'paid', category: 'Billing Platform',
+    id: 'sap-s4hana', name: 'SAP S/4HANA', pricing: 'paid', category: 'ERP & Business',
+    description: 'Enterprise SAP S/4HANA integration for customer master data and automated sales order generation via WhatsApp',
+    features: ['Bi-directional customer master sync', 'Automated sales order creation', 'Live order status updates'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'SAP S/4HANA integration tutorial',
+  },
+  {
+    id: 'sap-business-one', name: 'SAP Business One', pricing: 'paid', category: 'ERP & Business',
+    description: 'Connect SAP Business One Service Layer to create Business Partners and Orders directly from WhatsApp',
+    features: ['Business Partner auto-creation', 'Sales Order generation on checkout', 'Direct Service Layer integration'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'SAP Business One integration tutorial',
+  },
+  {
+    id: 'netsuite', name: 'Oracle NetSuite', pricing: 'paid', category: 'ERP & Business',
+    description: 'SuiteTalk REST integration to sync customer accounts, sales orders, and invoices with Oracle NetSuite',
+    features: ['Token-Based Authentication (TBA)', 'Customer & Company sync', 'Sales Order & Invoice creation'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'NetSuite WhatsApp integration',
+  },
+  {
+    id: 'oracle-fusion-erp', name: 'Oracle Fusion Cloud ERP', pricing: 'paid', category: 'ERP & Business',
+    description: 'Cloud Financials & Supply Chain integration to capture invoices and customer receipts in Oracle ERP',
+    features: ['Receivables invoice integration', 'Standard receipt creation', 'Multi-ledger enterprise support'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Oracle Fusion Cloud ERP integration',
+  },
+  {
+    id: 'dynamics-365-bc', name: 'Microsoft Dynamics 365 Business Central', pricing: 'paid', category: 'ERP & Business',
+    description: 'Sync customers, items, and sales invoices directly with Microsoft Dynamics 365 Business Central',
+    features: ['Customer sync via Dataverse', 'Sales invoice automation', 'Real-time item catalog sync'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Dynamics 365 Business Central integration',
+  },
+  {
+    id: 'odoo', name: 'Odoo ERP', pricing: 'paid', category: 'ERP & Business',
+    description: 'Integrate Odoo to auto-create partner contacts, customer invoices, and quotations from WhatsApp conversations',
+    features: ['Partner contact sync', 'Invoice & quotation creation', 'JSON-RPC native API support'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Odoo WhatsApp integration',
+  },
+  {
+    id: 'erpnext', name: 'ERPNext', pricing: 'paid', category: 'ERP & Business',
+    description: 'Open-source Frappe & ERPNext integration for customer masters, sales orders, and delivery notes',
+    features: ['Customer auto-creation', 'Sales Invoice generation', 'Frappe Token API authentication'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'ERPNext WhatsApp integration',
+  },
+  {
+    id: 'tallyprime', name: 'TallyPrime', pricing: 'paid', category: 'ERP & Business',
+    description: 'Export ledgers and sales vouchers directly into TallyPrime via native XML connector',
+    features: ['Sundry Debtors ledger creation', 'Sales voucher export', 'Tally XML gateway integration'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'TallyPrime WhatsApp integration tutorial',
+  },
+  {
+    id: 'zoho-inventory', name: 'Zoho Inventory', pricing: 'paid', category: 'ERP & Business',
+    description: 'Sync customer orders, track stock availability, and manage items with Zoho Inventory',
+    features: ['Order to Zoho Inventory sync', 'Stock level checks for forms', 'Multi-warehouse stock support'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Zoho Inventory WhatsApp integration',
+  },
+  {
+    id: 'marg-erp', name: 'Marg ERP', pricing: 'paid', category: 'ERP & Business',
+    description: 'Connect retail and distribution billing with Marg ERP for ledger creation and sale invoice dispatch',
+    features: ['Retailer ledger synchronization', 'Sale invoice creation', 'Marg eBusiness API support'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Marg ERP integration tutorial',
+  },
+  {
+    id: 'zoho-books', name: 'Zoho Books', pricing: 'paid', category: 'ERP & Business',
     description: 'Accounting software for businesses — send invoices, payment reminders & receipts via WhatsApp',
     features: ['Invoice delivery via WhatsApp', 'Payment receipt notifications', 'Overdue payment reminders'],
     actions: ['Know More', 'Connect'],
     videoQuery: 'Zoho Books WhatsApp integration',
+  },
+  {
+    id: 'quickbooks', name: 'QuickBooks Online', pricing: 'paid', category: 'ERP & Business',
+    description: 'Intuit QuickBooks Online integration to sync customer accounts, sales receipts, and invoices',
+    features: ['Customer account creation', 'Sales invoice generation', 'Direct Intuit OAuth integration'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'QuickBooks Online WhatsApp integration',
   },
   {
     id: 'judge-me', name: 'Judge.me', pricing: 'paid', category: 'Product Review Platform',
@@ -200,6 +417,62 @@ const INTEGRATIONS = [
     actions: ['Know More', 'Connect'],
     videoQuery: 'Wafeq WhatsApp accounting integration',
   },
+  {
+    id: 'darwinbox', name: 'Darwinbox', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Enterprise HRMS integration to send onboarding journeys, employee notifications, and leave approvals via WhatsApp',
+    features: ['Automated candidate interview alerts', 'Employee directory sync', 'Leave and attendance notifications'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Darwinbox WhatsApp integration tutorial',
+  },
+  {
+    id: 'keka', name: 'Keka HR', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Connect Keka HR to send payslip alerts, interview updates, and time-off approvals directly to employees',
+    features: ['Payslip & tax document notifications', 'Candidate recruitment pipeline updates', 'Employee profile sync'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Keka HR WhatsApp integration',
+  },
+  {
+    id: 'zoho-people', name: 'Zoho People', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Automate HR workflows, daily attendance check-ins, and employee self-service notifications on WhatsApp',
+    features: ['Attendance & check-in reminders', 'Leave request notifications', 'Employee records synchronization'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Zoho People WhatsApp integration tutorial',
+  },
+  {
+    id: 'workday', name: 'Workday', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Enterprise Human Capital Management integration with Workday to deliver candidate updates and HR alerts',
+    features: ['Enterprise candidate status sync', 'Workday HCM REST integration', 'Secure employee notifications'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Workday WhatsApp integration tutorial',
+  },
+  {
+    id: 'bamboohr', name: 'BambooHR', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Send automated hiring updates, employee announcements, and time-off confirmations via BambooHR',
+    features: ['Applicant tracking system (ATS) sync', 'Employee directory integration', 'Time-off request alerts'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'BambooHR WhatsApp integration tutorial',
+  },
+  {
+    id: 'greenhouse', name: 'Greenhouse', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Engage job candidates instantly on WhatsApp through Greenhouse Harvest API recruitment workflows',
+    features: ['Candidate interview scheduling alerts', 'Recruitment stage movement notifications', 'Instant applicant follow-ups'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Greenhouse WhatsApp recruitment integration',
+  },
+  {
+    id: 'lever', name: 'Lever', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Connect Lever ATS to speed up candidate hiring cycles with high-response WhatsApp outreach',
+    features: ['Job applicant auto-messaging', 'Candidate stage progression alerts', 'Interview feedback collection'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Lever WhatsApp recruitment integration',
+  },
+  {
+    id: 'zoho-recruit', name: 'Zoho Recruit', pricing: 'paid', category: 'HRMS & Recruitment',
+    description: 'Staffing and recruitment platform integration to sync job openings and candidate interviews with WhatsApp',
+    features: ['Candidate interview confirmations', 'Automated job alert broadcasts', 'Resume & portfolio ingestion'],
+    actions: ['Know More', 'Connect'],
+    videoQuery: 'Zoho Recruit WhatsApp integration tutorial',
+  },
 ];
 
 // ─── Connect configuration per integration ───────────────────────────────────
@@ -211,6 +484,7 @@ const CONNECT_CONFIG = {
   'xendit':           { type: 'apikey',  fields: [{ key: 'secret_key', label: 'Secret Key', placeholder: 'xnd_production_xxxxxxxxxxxx' }] },
   'cashfree':         { type: 'apikey',  fields: [{ key: 'app_id', label: 'App ID', placeholder: 'Your Cashfree App ID' }, { key: 'secret_key', label: 'Secret Key', placeholder: 'Enter your secret key', password: true }] },
   'stripe':           { type: 'apikey',  fields: [{ key: 'secret_key', label: 'Secret Key', placeholder: 'sk_live_xxxxxxxxxxxx' }, { key: 'webhook_secret', label: 'Webhook Secret', placeholder: 'whsec_xxxxxxxxxxxx' }] },
+  'paypal':           { type: 'apikey',  fields: [{ key: 'client_id', label: 'Client ID', placeholder: 'PayPal Client ID' }, { key: 'client_secret', label: 'Secret Key', placeholder: 'Enter Client Secret', password: true }] },
   'pabbly':           { type: 'webhook', hint: 'In your Pabbly Connect workflow, add an "API by Pabbly" action that POSTs to this URL.' },
   'integromat':       { type: 'webhook', hint: 'In your Make (Integromat) scenario, add an HTTP "Make a request" module that POSTs to this URL.' },
   'zapier':           { type: 'webhook', hint: 'In your Zap, add a "Webhooks by Zapier" POST action that sends to this URL.' },
@@ -219,15 +493,53 @@ const CONNECT_CONFIG = {
   'shopify-marketing':{ type: 'apikey',  fields: [{ key: 'shop_url', label: 'Shop URL', placeholder: 'yourstore.myshopify.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Your Shopify Admin API key' }, { key: 'api_secret', label: 'API Secret Key', placeholder: 'Enter your API secret key', password: true }] },
   'woocommerce':      { type: 'apikey',  fields: [{ key: 'site_url', label: 'Site URL', placeholder: 'https://yourstore.com' }, { key: 'consumer_key', label: 'Consumer Key', placeholder: 'ck_xxxxxxxxxxxx' }, { key: 'consumer_secret', label: 'Consumer Secret', placeholder: 'cs_xxxxxxxxxxxx', password: true }] },
   'yampi':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'API Key', placeholder: 'Your Yampi API key' }, { key: 'store_alias', label: 'Store Alias', placeholder: 'yourstore' }] },
+  'shiprocket':       { type: 'apikey',  fields: [{ key: 'email', label: 'Shiprocket Email', placeholder: 'user@example.com' }, { key: 'password', label: 'Password', placeholder: 'Enter password', password: true }, { key: 'token', label: 'Permanent Token (Optional)', placeholder: 'Paste permanent token', password: true }] },
+  'delhivery':        { type: 'apikey',  fields: [{ key: 'api_token', label: 'Delhivery API Token', placeholder: 'Enter API Token', password: true }] },
+  'amazon-seller':    { type: 'apikey',  fields: [{ key: 'seller_id', label: 'Seller ID (Merchant ID)', placeholder: 'AXXXXXXXXXXXX' }, { key: 'marketplace_id', label: 'Marketplace ID', placeholder: 'A21TJRUUN4KGV' }, { key: 'access_token', label: 'LWA Access Token / Refresh Token', placeholder: 'Atzr|...', password: true }] },
   'facebook-lead':    { type: 'oauth',   provider: 'Facebook' },
-  'zoho-crm':         { type: 'oauth',   provider: 'Zoho' },
-  'hubspot':          { type: 'oauth',   provider: 'HubSpot' },
-  'salesforce':       { type: 'oauth',   provider: 'Salesforce' },
-  'zoho-bigin':       { type: 'oauth',   provider: 'Zoho Bigin' },
-  'freshworks-crm':   { type: 'apikey',  fields: [{ key: 'domain', label: 'Domain', placeholder: 'yourcompany.freshworks.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Your Freshworks API key' }] },
+  'google-ads':       { type: 'apikey',  fields: [{ key: 'customer_id', label: 'Google Ads Customer ID', placeholder: '123-456-7890' }, { key: 'developer_token', label: 'Developer Token', placeholder: 'Enter Developer Token', password: true }] },
+  'linkedin':         { type: 'apikey',  fields: [{ key: 'access_token', label: 'OAuth Access Token', placeholder: 'Enter OAuth token', password: true }, { key: 'account_id', label: 'Ad Account ID (Optional)', placeholder: 'e.g. 500000000' }] },
+  'mailchimp':        { type: 'apikey',  fields: [{ key: 'api_key', label: 'Mailchimp API Key', placeholder: 'md-xxxxxxxx-us1' }, { key: 'server_prefix', label: 'Server Prefix', placeholder: 'us1' }] },
+  'brevo':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'Brevo API Key (v3)', placeholder: 'xkeysib-...', password: true }] },
+  'activecampaign':   { type: 'apikey',  fields: [{ key: 'account_url', label: 'Account API URL', placeholder: 'https://yourname.api-us1.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Enter API Key', password: true }] },
+  'klaviyo':          { type: 'apikey',  fields: [{ key: 'api_key', label: 'Klaviyo Private API Key', placeholder: 'pk_...', password: true }] },
+  'typeform':         { type: 'apikey',  fields: [{ key: 'api_token', label: 'Personal Access Token', placeholder: 'Enter Typeform Token', password: true }, { key: 'form_id', label: 'Form ID (Optional)', placeholder: 'e.g. abc123XY' }] },
+  'google-forms':     { type: 'webhook', hint: 'In your Google Form script or sheet, send a POST request with the responder answers.' },
+  'darwinbox':        { type: 'apikey',  fields: [{ key: 'org_id', label: 'Darwinbox Org ID', placeholder: 'org_xxx' }, { key: 'api_key', label: 'API Key', placeholder: 'Enter API Key', password: true }, { key: 'endpoint_url', label: 'Endpoint URL', placeholder: 'https://yourcompany.darwinbox.in' }] },
+  'keka':             { type: 'apikey',  fields: [{ key: 'api_key', label: 'Keka API Key', placeholder: 'Enter API Key', password: true }, { key: 'client_id', label: 'Client ID', placeholder: 'Enter Client ID' }, { key: 'client_secret', label: 'Client Secret', placeholder: 'Enter Client Secret', password: true }] },
+  'zoho-people':      { type: 'apikey',  fields: [{ key: 'access_token', label: 'OAuth Access Token', placeholder: 'Enter Zoho token', password: true }, { key: 'org_id', label: 'Organization ID', placeholder: 'Enter Org ID' }] },
+  'workday':          { type: 'apikey',  fields: [{ key: 'tenant_url', label: 'Workday Tenant URL', placeholder: 'https://wd2-impl-services1.workday.com' }, { key: 'client_id', label: 'Client ID', placeholder: 'Enter Client ID' }, { key: 'client_secret', label: 'Client Secret', placeholder: 'Enter Client Secret', password: true }] },
+  'bamboohr':         { type: 'apikey',  fields: [{ key: 'subdomain', label: 'BambooHR Subdomain', placeholder: 'yourcompany' }, { key: 'api_key', label: 'API Key', placeholder: 'Enter API Key', password: true }] },
+  'greenhouse':       { type: 'apikey',  fields: [{ key: 'api_key', label: 'Harvest API Key', placeholder: 'Enter Harvest API Key', password: true }] },
+  'lever':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'Lever API Key', placeholder: 'Enter Lever API Key', password: true }] },
+  'zoho-recruit':     { type: 'apikey',  fields: [{ key: 'access_token', label: 'OAuth Access Token', placeholder: 'Enter Zoho token', password: true }, { key: 'org_id', label: 'Organization ID', placeholder: 'Enter Org ID' }] },
+  'zoho-crm':         { type: 'apikey',  fields: [{ key: 'api_domain', label: 'Zoho API Domain', placeholder: 'https://www.zohoapis.com' }, { key: 'access_token', label: 'OAuth Token / API Key', placeholder: 'Enter Zoho token', password: true }] },
+  'hubspot':          { type: 'apikey',  fields: [{ key: 'access_token', label: 'Private App Access Token', placeholder: 'pat-na1-xxxxxxxx', password: true }] },
+  'salesforce':       { type: 'apikey',  fields: [{ key: 'instance_url', label: 'Salesforce Instance URL', placeholder: 'https://yourcompany.my.salesforce.com' }, { key: 'access_token', label: 'Access Token / Connected App Secret', placeholder: 'Enter Salesforce access token', password: true }] },
+  'leadsquared':      { type: 'apikey',  fields: [{ key: 'access_key', label: 'Access Key', placeholder: 'u$r_xxxxxxxx' }, { key: 'secret_key', label: 'Secret Key', placeholder: 'Enter LeadSquared Secret Key', password: true }, { key: 'host', label: 'API Host', placeholder: 'api.leadsquared.com' }] },
+  'freshsales':       { type: 'apikey',  fields: [{ key: 'domain', label: 'Freshsales Domain', placeholder: 'yourcompany.myfreshworks.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Your Freshsales API key', password: true }] },
+  'freshworks-crm':   { type: 'apikey',  fields: [{ key: 'domain', label: 'Domain', placeholder: 'yourcompany.freshworks.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Your Freshworks API key', password: true }] },
+  'pipedrive':        { type: 'apikey',  fields: [{ key: 'api_token', label: 'Personal API Token', placeholder: 'Enter your Pipedrive API token', password: true }, { key: 'company_domain', label: 'Company Domain', placeholder: 'yourcompany.pipedrive.com' }] },
+  'dynamics-365':     { type: 'apikey',  fields: [{ key: 'resource_url', label: 'Dynamics Org URL', placeholder: 'yourorg.crm.dynamics.com' }, { key: 'access_token', label: 'OAuth Access Token / Secret', placeholder: 'Bearer token or secret', password: true }] },
+  'kylas':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'Kylas API Key', placeholder: 'Enter your Kylas API key', password: true }] },
+  'zoho-bigin':       { type: 'apikey',  fields: [{ key: 'api_domain', label: 'Zoho API Domain', placeholder: 'https://www.zohoapis.com' }, { key: 'access_token', label: 'OAuth Token / Auth Token', placeholder: 'Enter Bigin token', password: true }] },
+  'monday-crm':       { type: 'apikey',  fields: [{ key: 'api_token', label: 'Monday.com API Token', placeholder: 'Personal API token', password: true }, { key: 'board_id', label: 'Leads Board ID (Optional)', placeholder: 'e.g. 1234567890' }] },
+  'sap-sales-cloud':  { type: 'apikey',  fields: [{ key: 'tenant_url', label: 'Tenant URL', placeholder: 'https://myXXXXXX.crm.ondemand.com' }, { key: 'username', label: 'Technical User / API Key', placeholder: 'API user' }, { key: 'password', label: 'Password / Secret', placeholder: 'Enter password or secret', password: true }] },
+  'oracle-sales-cloud': { type: 'apikey', fields: [{ key: 'instance_url', label: 'Oracle CX Instance URL', placeholder: 'https://fa-xxxx-saasfaprod1.fa.ocs.oraclecloud.com' }, { key: 'api_key', label: 'API Key / Token', placeholder: 'Bearer token or API password', password: true }] },
   'freshdesk':        { type: 'apikey',  fields: [{ key: 'domain', label: 'Domain', placeholder: 'yourcompany.freshdesk.com' }, { key: 'api_key', label: 'API Key', placeholder: 'Your Freshdesk API key' }] },
   'zoho-billing':     { type: 'oauth',   provider: 'Zoho Billing' },
-  'zoho-books':       { type: 'oauth',   provider: 'Zoho Books' },
+  'sap-s4hana':        { type: 'apikey',  fields: [{ key: 'api_url', label: 'SAP API URL', placeholder: 'https://my-s4hana.saps4.hanacloud.ondemand.com' }, { key: 'api_key', label: 'API Key (or Basic Auth)', placeholder: 'SAP API Key', password: true }, { key: 'username', label: 'Username', placeholder: 'COMM_USER' }, { key: 'password', label: 'Password', placeholder: 'Enter password', password: true }] },
+  'sap-business-one':  { type: 'apikey',  fields: [{ key: 'service_url', label: 'Service Layer URL', placeholder: 'https://hanaserver:50000' }, { key: 'company_db', label: 'Company Database', placeholder: 'SBODEMO_US' }, { key: 'username', label: 'B1 User', placeholder: 'manager' }, { key: 'password', label: 'Password', placeholder: 'Enter password', password: true }] },
+  'netsuite':          { type: 'apikey',  fields: [{ key: 'account_id', label: 'NetSuite Account ID', placeholder: '1234567_SB1' }, { key: 'token_id', label: 'TBA Token ID / Access Token', placeholder: 'Token ID or OAuth token', password: true }, { key: 'token_secret', label: 'Token Secret', placeholder: 'Enter token secret', password: true }] },
+  'oracle-fusion-erp': { type: 'apikey',  fields: [{ key: 'instance_url', label: 'Oracle Fusion URL', placeholder: 'https://fa-xxxx-saasfaprod1.fa.ocs.oraclecloud.com' }, { key: 'api_key', label: 'API Key / Token (or Basic Auth)', placeholder: 'Bearer token', password: true }, { key: 'username', label: 'Username', placeholder: 'FIN_INTEGRATOR' }, { key: 'password', label: 'Password', placeholder: 'Enter password', password: true }] },
+  'dynamics-365-bc':   { type: 'apikey',  fields: [{ key: 'tenant_id', label: 'Azure Tenant ID', placeholder: 'common or GUID' }, { key: 'environment', label: 'Environment Name', placeholder: 'production' }, { key: 'access_token', label: 'Access Token / Secret', placeholder: 'Bearer token or secret', password: true }] },
+  'odoo':              { type: 'apikey',  fields: [{ key: 'url', label: 'Odoo Instance URL', placeholder: 'https://mycompany.odoo.com' }, { key: 'db', label: 'Database Name', placeholder: 'mycompany' }, { key: 'username', label: 'User Email', placeholder: 'admin@mycompany.com' }, { key: 'api_key', label: 'API Key / Password', placeholder: 'Enter Odoo API key', password: true }] },
+  'erpnext':           { type: 'apikey',  fields: [{ key: 'site_url', label: 'ERPNext Site URL', placeholder: 'https://myerp.frappe.cloud' }, { key: 'api_key', label: 'API Key', placeholder: 'Frappe API Key' }, { key: 'api_secret', label: 'API Secret', placeholder: 'Enter API Secret', password: true }] },
+  'tallyprime':        { type: 'apikey',  fields: [{ key: 'server_url', label: 'Tally XML Server URL', placeholder: 'http://localhost:9000 or Cloud Gateway' }] },
+  'zoho-inventory':    { type: 'apikey',  fields: [{ key: 'org_id', label: 'Organization ID', placeholder: '70000001' }, { key: 'access_token', label: 'OAuth Token / Auth Token', placeholder: 'Enter Zoho token', password: true }] },
+  'marg-erp':          { type: 'apikey',  fields: [{ key: 'company_code', label: 'Company Code', placeholder: 'MARG001' }, { key: 'api_key', label: 'API Key', placeholder: 'Enter Marg API Key', password: true }, { key: 'endpoint_url', label: 'Endpoint URL (Optional)', placeholder: 'https://api.margcompusoft.com' }] },
+  'zoho-books':        { type: 'apikey',  fields: [{ key: 'org_id', label: 'Organization ID', placeholder: '80000001' }, { key: 'access_token', label: 'OAuth Token / Auth Token', placeholder: 'Enter Zoho Books token', password: true }] },
+  'quickbooks':        { type: 'apikey',  fields: [{ key: 'realm_id', label: 'Company ID (realmId)', placeholder: '913035xxxxxxxx' }, { key: 'access_token', label: 'OAuth Access Token', placeholder: 'Bearer token', password: true }] },
   'judge-me':         { type: 'apikey',  fields: [{ key: 'private_token', label: 'Private Token', placeholder: 'Your Judge.me private token' }, { key: 'shop_domain', label: 'Shop Domain', placeholder: 'yourstore.myshopify.com' }] },
   'calendly':         { type: 'oauth',   provider: 'Calendly' },
   'wafeq':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'API Key', placeholder: 'Your Wafeq API key' }, { key: 'organisation_id', label: 'Organisation ID', placeholder: 'wfq_org_xxxxxx' }] },
@@ -243,6 +555,26 @@ const OAUTH_PROVIDER_MAP = {
   'hubspot': 'hubspot',
   'shopify-sales': 'shopify',
   'shopify-marketing': 'shopify',
+  'salesforce': 'salesforce',
+  'zoho-crm': 'zoho-crm',
+  'zoho-bigin': 'zoho-bigin',
+  'pipedrive': 'pipedrive',
+  'dynamics-365': 'dynamics-365',
+  'monday-crm': 'monday-crm',
+  'quickbooks': 'quickbooks',
+  'zoho-books': 'zoho-books',
+  'zoho-inventory': 'zoho-inventory',
+  'dynamics-365-bc': 'dynamics-365-bc',
+  'netsuite': 'netsuite',
+  // Payments & E-commerce
+  'paypal': 'paypal',
+  'amazon-seller': 'amazon-seller',
+  // Marketing & Lead Generation
+  'linkedin': 'linkedin',
+  'typeform': 'typeform',
+  // HRMS & Recruitment
+  'zoho-people': 'zoho-people',
+  'zoho-recruit': 'zoho-recruit',
 };
 
 // The backend stores real OAuth connections keyed by its own provider id
@@ -271,11 +603,14 @@ const CATEGORY_ICONS = {
   'e-Commerce Platform':     'globe',
   'Ads Platform':            'chart',
   'CRM Platform':            'users',
+  'ERP & Business':          'db',
   'Helpdesk Platform':       'msg',
   'Billing Platform':        'note',
   'Product Review Platform': 'spark',
   'Scheduling Platform':     'bell',
   'Accounting Software':     'file',
+  'Marketing Platform':      'mail',
+  'HRMS & Recruitment':      'users',
 };
 
 const LOGO_COLORS = ['#2af5d6', '#0eb39e', '#c6f36b', '#F59E0B', '#F472B6', '#c6f36b', '#60A5FA', '#FB923C'];
@@ -628,7 +963,7 @@ function InfoModal({ intg, isConnected, locked, onClose, onConnectClick, onUpgra
 }
 
 // ─── Integration Card ─────────────────────────────────────────────────────────
-function IntegrationCard({ intg, isConnected, locked, onAction, onDisconnect }) {
+function IntegrationCard({ intg, isConnected, locked, onAction, onDisconnect, onSync, isSyncing }) {
   const catIcon = CATEGORY_ICONS[intg.category] || 'plug';
   return (
     <div style={{ ...card, padding: 18, display: 'flex', flexDirection: 'column', gap: 13, transition: 'border-color .15s', position: 'relative' }}
@@ -676,6 +1011,16 @@ function IntegrationCard({ intg, isConnected, locked, onAction, onDisconnect }) 
             </button>
           );
         })}
+        {isConnected && (intg.category === 'CRM Platform' || intg.category === 'ERP & Business' || intg.category === 'Marketing Platform' || intg.category === 'HRMS & Recruitment') && (
+          <button onClick={() => onSync && onSync(intg)}
+            disabled={isSyncing}
+            style={{ padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, cursor: isSyncing ? 'not-allowed' : 'pointer', background: 'rgba(var(--accent-rgb),0.08)', border: '1px solid var(--bd)', color: 'var(--green)', display: 'flex', alignItems: 'center', gap: 5, transition: 'opacity .15s' }}
+            title={intg.category === 'ERP & Business' ? 'Sync contacts and master data to this ERP' : intg.category === 'Marketing Platform' ? 'Test marketing connection' : intg.category === 'HRMS & Recruitment' ? 'Test HRMS connection' : 'Sync latest leads to this CRM'}
+          >
+            <I n="sync" s={11} c="var(--green)" />
+            {isSyncing ? 'Syncing…' : intg.category === 'ERP & Business' ? 'Sync ERP' : intg.category === 'Marketing Platform' ? 'Test Marketing' : intg.category === 'HRMS & Recruitment' ? 'Test HRMS' : 'Sync Leads'}
+          </button>
+        )}
         {isConnected && (
           <button onClick={() => onDisconnect(connectionKey(intg))}
             style={{ padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, cursor: 'pointer', background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.2)', color: '#f87171', display: 'flex', alignItems: 'center', gap: 5, transition: 'opacity .15s' }}
@@ -705,6 +1050,41 @@ export default function IntegrationsView() {
   const [saveError, setSaveError] = useState(null);
   const [oauthBanner, setOauthBanner] = useState(null);
   const [loadError, setLoadError] = useState(null);
+  const [syncingProvider, setSyncingProvider] = useState(null);
+
+  async function handleCrmSync(intg) {
+    const key = connectionKey(intg);
+    setSyncingProvider(key);
+    setSaveError(null);
+    try {
+      let endpoint;
+      if (intg.category === 'ERP & Business') {
+        endpoint = `/integrations/erp/${key}/sync`;
+      } else if (intg.category === 'Marketing Platform') {
+        endpoint = `/integrations/marketing/${key}/test`;
+      } else if (intg.category === 'HRMS & Recruitment') {
+        endpoint = `/integrations/hrms/${key}/test`;
+      } else {
+        endpoint = `/integrations/crm/${key}/sync`;
+      }
+      const res = await wFetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ limit: 50 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to sync');
+      const label = intg.category === 'ERP & Business' ? 'customers/orders'
+        : intg.category === 'Marketing Platform' ? 'marketing connection'
+        : intg.category === 'HRMS & Recruitment' ? 'HRMS connection'
+        : 'leads';
+      setOauthBanner({ ok: `Successfully synced ${data.successful || 0} ${label} with ${intg.name}.` });
+    } catch (err) {
+      setSaveError(err.message || 'Sync failed');
+    } finally {
+      setSyncingProvider(null);
+    }
+  }
   // Free integrations connect on every plan; paid ones need the plan's
   // `integrations` feature flag (PRO/ENTERPRISE) — mirrors the backend gate
   // in integrations.controller.js so the UI never promises what the API
@@ -984,6 +1364,8 @@ export default function IntegrationsView() {
                 locked={isLocked(intg)}
                 onAction={handleAction}
                 onDisconnect={handleDisconnect}
+                onSync={handleCrmSync}
+                isSyncing={syncingProvider === connectionKey(intg)}
               />
             ))}
           </div>
