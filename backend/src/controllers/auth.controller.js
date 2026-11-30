@@ -57,16 +57,20 @@ export async function logout(req, res) {
 // it via POST /auth/exchange.
 const memoryCodes = new Map();
 
+export async function storeOneTimeCode(code, session) {
+  if (redis.status === 'ready') {
+    await redis.set(`oauth:code:${code}`, JSON.stringify(session), 'EX', 120);
+  } else {
+    memoryCodes.set(code, JSON.stringify(session));
+    setTimeout(() => memoryCodes.delete(code), 120000);
+  }
+}
+
 export async function googleCallback(req, res) {
   const session = req.user; // { accessToken, refreshToken, user, workspace }
   const code = randomBytes(32).toString('hex');
   try {
-    if (redis.status === 'ready') {
-      await redis.set(`oauth:code:${code}`, JSON.stringify(session), 'EX', 120);
-    } else {
-      memoryCodes.set(code, JSON.stringify(session));
-      setTimeout(() => memoryCodes.delete(code), 120000);
-    }
+    await storeOneTimeCode(code, session);
     return res.redirect(`${env.CLIENT_URL}/auth/callback?code=${code}`);
   } catch (err) {
     console.error('[Google OAuth] Failed to store one-time code:', err.message);

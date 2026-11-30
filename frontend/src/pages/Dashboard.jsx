@@ -2595,7 +2595,7 @@ const ADMIN_TABS = [
   { id: 'admin-api-management', label: 'API Management', icon: 'key' },
   { id: 'admin-audit',        label: 'Audit & Security', icon: 'shield' },
 ];
-const SUPERADMIN_NAV = [...ADMIN_TABS, { id: 'settings', label: 'Settings', icon: 'cog' }, { id: 'legal', label: 'Legal', icon: 'file' }];
+const SUPERADMIN_NAV = [...ADMIN_TABS, { id: 'integrations', label: 'Integrations', icon: 'plug' }, { id: 'settings', label: 'Settings', icon: 'cog' }, { id: 'legal', label: 'Legal', icon: 'file' }];
 
 // Sidebar grouping, from the Svann dashboard design: the nav is banded into
 // labelled sections under mono eyebrows rather than presented as one flat run
@@ -2657,6 +2657,7 @@ const SUPERADMIN_GROUPS = [
   { name: 'PLATFORM', ids: ['admin-overview', 'admin-analytics'] },
   { name: 'REVENUE',  ids: ['admin-revenue', 'admin-transactions', 'admin-payments'] },
   { name: 'OPERATE',  ids: ['admin-campaigns', 'admin-workspaces', 'admin-users', 'admin-numbers', 'admin-plans'] },
+  { name: 'CONNECT',  ids: ['integrations'] },
   { name: 'ATTEND',   ids: ['admin-support', 'admin-api-management', 'settings'] },
   { name: 'GOVERN',   ids: ['admin-audit'] },
 ];

@@ -1,13 +1,13 @@
 import { Worker } from 'bullmq';
 import { createBullConnection, logRedisError } from '../lib/redis.js';
 import { env } from '../config/env.js';
-import { sendMail } from '../lib/mailer.js';
+import { sendEmailWithProvider } from '../services/email/emailProvider.factory.js';
 import { buildEmailHtml } from '../services/email.service.js';
 
 async function processEmail(job) {
-  const { type, to, payload } = job.data;
+  const { type, to, payload, workspaceId } = job.data;
   const { subject, html } = buildEmailHtml(type, payload);
-  await sendMail({ to, subject, html });
+  await sendEmailWithProvider({ workspaceId, to, subject, html });
 }
 
 export function startEmailWorker() {

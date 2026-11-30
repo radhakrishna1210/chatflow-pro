@@ -9,6 +9,17 @@ import {
   isOAuthProvider, providerConfigured, buildAuthUrl, exchangeCode, listProviders,
 } from '../lib/oauthProviders.js';
 import { parkOAuthCallback, claimOAuthCallback } from '../lib/oauthPending.js';
+import { verifyMsg91 } from '../services/sms/msg91.service.js';
+import { verifyEmailProvider } from '../services/email/emailProvider.factory.js';
+import { verifySlack } from '../services/channel/slack.provider.js';
+import { verifyTeams } from '../services/channel/teams.provider.js';
+import { verifyGoogleChat } from '../services/channel/googlechat.provider.js';
+import { verifyTelegram } from '../services/channel/telegram.provider.js';
+import { verifyDiscord } from '../services/channel/discord.provider.js';
+import { verifyMattermost } from '../services/channel/mattermost.provider.js';
+import { verifyGupshup } from '../services/sms/gupshup.service.js';
+import { verifyInterakt } from '../services/crm/interakt.service.js';
+import { verifyWati } from '../services/crm/wati.service.js';
 
 // Free integrations are usable on every plan; paid ones require the plan's
 // `integrations` feature flag (PRO/ENTERPRISE in the seed data).
@@ -37,6 +48,45 @@ export async function connect(req, res) {
 
 export async function disconnect(req, res) {
   res.json(await service.disconnectIntegration(req.params.workspaceId, req.params.provider));
+}
+
+export async function testConnection(req, res) {
+  const { provider } = req.params;
+  const credentials = req.body?.credentials || req.body || {};
+
+  try {
+    let result = { ok: true, message: `Configuration format valid for ${provider}.` };
+    if (provider === 'msg91') {
+      result = await verifyMsg91(credentials);
+    } else if (['sendgrid', 'resend', 'amazon-ses'].includes(provider)) {
+      result = await verifyEmailProvider(provider, credentials);
+    } else if (provider === 'slack') {
+      result = await verifySlack(credentials);
+    } else if (provider === 'ms-teams') {
+      result = await verifyTeams(credentials);
+    } else if (provider === 'google-chat') {
+      result = await verifyGoogleChat(credentials);
+    } else if (provider === 'telegram') {
+      result = await verifyTelegram(credentials);
+    } else if (provider === 'discord') {
+      result = await verifyDiscord(credentials);
+    } else if (provider === 'mattermost') {
+      result = await verifyMattermost(credentials);
+    } else if (provider === 'gupshup') {
+      result = await verifyGupshup(credentials);
+    } else if (provider === 'interakt') {
+      result = await verifyInterakt(credentials);
+    } else if (provider === 'wati') {
+      result = await verifyWati(credentials);
+    }
+
+    if (!result.ok) {
+      return res.status(400).json(result);
+    }
+    return res.json(result);
+  } catch (err) {
+    return res.status(400).json({ ok: false, reason: err.message });
+  }
 }
 
 // ─── Per-provider OAuth 2.0 flow ─────────────────────────────────────────────

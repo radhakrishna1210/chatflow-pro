@@ -34,8 +34,8 @@ export function logRedisError(label, err) {
   }
   lastLogged.set(key, { at: now, suppressed: 0 });
 
-  // Completely silence ECONNREFUSED spam in development mode
-  if (env.NODE_ENV === 'development' && msg.includes('ECONNREFUSED')) {
+  // Completely silence connection error spam in development mode when Redis is not running
+  if (env.NODE_ENV === 'development' && (msg.includes('ECONNREFUSED') || msg.includes('EACCES') || env.SKIP_SERVICE_CHECKS)) {
     return;
   }
 

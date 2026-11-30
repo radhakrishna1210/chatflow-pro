@@ -17,7 +17,7 @@ import { consumeInvitationAtomically } from './invitations.service.js';
 // expiry, so they cannot be used to step out of it.
 export const IMPERSONATION_TTL_SEC = 60 * 60;
 
-function generateTokens(userId, workspaceId, role, superAdmin = false, { impersonatedBy = null, impersonationExp = null } = {}) {
+export function generateTokens(userId, workspaceId, role, superAdmin = false, { impersonatedBy = null, impersonationExp = null } = {}) {
   if (impersonatedBy) {
     const now = Math.floor(Date.now() / 1000);
     const exp = Math.min(now + IMPERSONATION_TTL_SEC, Number(impersonationExp) || Infinity);

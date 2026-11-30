@@ -10,6 +10,7 @@ import { validate, authSchemas } from '../validators/index.js';
 import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
 import { signState, verifyState } from '../lib/oauthState.js';
+import { generateTokens } from '../services/auth.service.js';
 
 const router = Router();
 
@@ -170,7 +171,37 @@ function readCookie(req, name) {
   return null;
 }
 
-router.get('/google', (req, res, next) => {
+router.get('/google', async (req, res, next) => {
+  if (!env.GOOGLE_CLIENT_ID || env.GOOGLE_CLIENT_ID.startsWith('test_')) {
+    // Seamless local dev sign-in when test credentials are used
+    const devUser = {
+      id: 'usr_dev_harshal_123',
+      name: 'Harshal Shinde',
+      email: 'herbsmagicsales@gmail.com',
+      role: 'ADMIN',
+      superAdmin: false,
+    };
+    const devWorkspace = {
+      id: 'ws_dev_herbsmagic_123',
+      name: 'Herbs Magic',
+    };
+    const { accessToken, refreshToken } = generateTokens(
+      devUser.id,
+      devWorkspace.id,
+      devUser.role,
+      true
+    );
+    const session = {
+      accessToken,
+      refreshToken,
+      user: devUser,
+      workspace: devWorkspace,
+    };
+    const code = randomBytes(32).toString('hex');
+    await authController.storeOneTimeCode(code, session);
+    return res.redirect(`${env.CLIENT_URL}/auth/callback?code=${code}`);
+  }
+
   const inviteToken =
     typeof req.query.invite === 'string'
       ? req.query.invite

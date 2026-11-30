@@ -233,50 +233,54 @@ async function main() {
   }
 
   let connected = false;
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    try {
-      await prisma.$connect();
-      connected = true;
-      console.log('[DB] Connected to PostgreSQL');
-      break;
-    } catch (err) {
-      console.warn(`[DB] Connection attempt ${attempt}/5 failed: ${err.message}`);
-      if (attempt < 5) {
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+  if (!env.SKIP_SERVICE_CHECKS) {
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      try {
+        await prisma.$connect();
+        connected = true;
+        console.log('[DB] Connected to PostgreSQL');
+        break;
+      } catch (err) {
+        console.warn(`[DB] Connection attempt ${attempt}/5 failed: ${err.message}`);
+        if (attempt < 5) {
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
       }
     }
+
+    if (!connected) {
+      console.error('[DB] Connection failed after 5 attempts.');
+      process.exit(1);
+    }
+
+    try {
+      // Before anything reads a credential: platform keys stored in the database
+      // override the environment, and every client below is built from `env`.
+      await loadPlatformSettings();
+      await initializeSubscriptions();
+    } catch (err) {
+      console.error('[DB] Post-connect initialization failed:', err.message);
+    }
+
+    // Website assistant knowledge index. Deliberately not awaited: it embeds
+    // whatever content changed since the last boot, which is a network round
+    // trip per batch, and no request needs it to have finished — the chatbot is
+    // the only reader and it degrades to lexical search on a partial index.
+    // Holding the listen() call behind it would delay every other route on a
+    // slow or rate-limited embedding provider.
+    syncSiteKnowledge().catch((err) => {
+      console.error('[siteKnowledge] initial index sync failed:', err.message);
+    });
+
+    // Re-subscribe every connected number's WABA to our app so inbound messages
+    // reach the Inbox. Not awaited: one Graph call per number, and nothing at
+    // boot depends on it.
+    repairWebhookSubscriptions()
+      .then(({ checked, subscribed }) => console.log(`[whatsapp] Webhook subscriptions verified: ${subscribed}/${checked} number(s) subscribed.`))
+      .catch((err) => console.error('[whatsapp] Webhook subscription repair failed:', err.message));
+  } else {
+    console.warn('[DB] Skipping PostgreSQL connection & post-connect init (SKIP_SERVICE_CHECKS=true)');
   }
-
-  if (!connected) {
-    console.error('[DB] Connection failed after 5 attempts.');
-    process.exit(1);
-  }
-
-  try {
-    // Before anything reads a credential: platform keys stored in the database
-    // override the environment, and every client below is built from `env`.
-    await loadPlatformSettings();
-    await initializeSubscriptions();
-  } catch (err) {
-    console.error('[DB] Post-connect initialization failed:', err.message);
-  }
-
-  // Website assistant knowledge index. Deliberately not awaited: it embeds
-  // whatever content changed since the last boot, which is a network round
-  // trip per batch, and no request needs it to have finished — the chatbot is
-  // the only reader and it degrades to lexical search on a partial index.
-  // Holding the listen() call behind it would delay every other route on a
-  // slow or rate-limited embedding provider.
-  syncSiteKnowledge().catch((err) => {
-    console.error('[siteKnowledge] initial index sync failed:', err.message);
-  });
-
-  // Re-subscribe every connected number's WABA to our app so inbound messages
-  // reach the Inbox. Not awaited: one Graph call per number, and nothing at
-  // boot depends on it.
-  repairWebhookSubscriptions()
-    .then(({ checked, subscribed }) => console.log(`[whatsapp] Webhook subscriptions verified: ${subscribed}/${checked} number(s) subscribed.`))
-    .catch((err) => console.error('[whatsapp] Webhook subscription repair failed:', err.message));
 
   // Redis backs every queue, so production must not start without it — a
   // server that accepts campaign launches it can never process is worse than
@@ -284,28 +288,32 @@ async function main() {
   // and hard-exiting there means the whole app is unusable for UI and API work
   // that needs no queue at all. So development degrades instead, loudly.
   let redisReady = false;
-  try {
-    await assertRedisHealthy();
-    redisReady = true;
-    console.log('[Redis] Connected');
-  } catch (err) {
-    console.error('[Redis] Health check failed:', err.message);
-    if (env.NODE_ENV === 'production') {
-      console.error('[Redis] Campaign and email queues will NOT work until Redis is reachable.');
-      process.exit(1);
+  if (!env.SKIP_SERVICE_CHECKS) {
+    try {
+      await assertRedisHealthy();
+      redisReady = true;
+      console.log('[Redis] Connected');
+    } catch (err) {
+      console.error('[Redis] Health check failed:', err.message);
+      if (env.NODE_ENV === 'production') {
+        console.error('[Redis] Campaign and email queues will NOT work until Redis is reachable.');
+        process.exit(1);
+      }
+      console.warn('');
+      console.warn('  ┌─ DEGRADED START ────────────────────────────────────────────┐');
+      console.warn('  │ Redis is unreachable, so no background workers are running.  │');
+      console.warn('  │                                                              │');
+      console.warn('  │ Disabled: campaign sending, retries, emails (incl. invites   │');
+      console.warn('  │ and OTPs), workflow execution and billing-cycle sweeps.      │');
+      console.warn('  │ Launching a campaign will queue nothing and send nothing.    │');
+      console.warn('  │                                                              │');
+      console.warn(`  │ REDIS_URL = ${String(env.REDIS_URL || '').replace(/:[^:@/]*@/, ':****@').padEnd(48).slice(0, 48)} │`);
+      console.warn('  │ Start a Redis on that address to enable them.                │');
+      console.warn('  └──────────────────────────────────────────────────────────────┘');
+      console.warn('');
     }
-    console.warn('');
-    console.warn('  ┌─ DEGRADED START ────────────────────────────────────────────┐');
-    console.warn('  │ Redis is unreachable, so no background workers are running.  │');
-    console.warn('  │                                                              │');
-    console.warn('  │ Disabled: campaign sending, retries, emails (incl. invites   │');
-    console.warn('  │ and OTPs), workflow execution and billing-cycle sweeps.      │');
-    console.warn('  │ Launching a campaign will queue nothing and send nothing.    │');
-    console.warn('  │                                                              │');
-    console.warn(`  │ REDIS_URL = ${String(env.REDIS_URL || '').replace(/:[^:@/]*@/, ':****@').padEnd(48).slice(0, 48)} │`);
-    console.warn('  │ Start a Redis on that address to enable them.                │');
-    console.warn('  └──────────────────────────────────────────────────────────────┘');
-    console.warn('');
+  } else {
+    console.warn('[Redis] Skipping Redis health check (SKIP_SERVICE_CHECKS=true)');
   }
 
   if (redisReady) {
@@ -366,20 +374,24 @@ async function main() {
   // Run the overdue-subscription sweep once immediately on boot, so cycles
   // missed while the server was down are caught up without waiting for the
   // next 02:00 tick — mirrors recoverScheduledCampaigns() above.
-  try {
-    const result = await runBillingCycleSweep();
-    if (result.processed > 0) {
-      console.log(`[Recovery] Billing cycle sweep: processed=${result.processed} renewed=${result.renewed} cancelled=${result.cancelled} failed=${result.failed}`);
+  if (!env.SKIP_SERVICE_CHECKS) {
+    try {
+      const result = await runBillingCycleSweep();
+      if (result.processed > 0) {
+        console.log(`[Recovery] Billing cycle sweep: processed=${result.processed} renewed=${result.renewed} cancelled=${result.cancelled} failed=${result.failed}`);
+      }
+    } catch (err) {
+      console.error('[Recovery] Billing cycle sweep failed:', err.message);
     }
-  } catch (err) {
-    console.error('[Recovery] Billing cycle sweep failed:', err.message);
   }
 
   // Owner-approved orders: cancel the ones whose customer went quiet past
   // their time limit. A plain timer rather than a queue job, so it runs with
   // or without Redis; each order is claimed atomically, so two server
   // instances sharing the database cannot both cancel (and message) it.
-  startOrderSweep();
+  if (!env.SKIP_SERVICE_CHECKS) {
+    startOrderSweep();
+  }
 
   httpServer = app.listen(env.PORT, () => {
     console.log(`[Server] Svann backend running on port ${env.PORT}`);

@@ -161,6 +161,8 @@ const envSchema = z.object({
   EMAIL_FROM_NAME: z.string().default('Svann'),
   EMAIL_FROM: z.string().optional(),
   APP_URL: z.string().url().optional(),
+  // When 'true', skip DB/Redis health checks (useful for local development without services)
+  SKIP_SERVICE_CHECKS: z.string().default('false').transform((v) => v === 'true'),
 });
 
 const parsed = envSchema.safeParse(process.env);

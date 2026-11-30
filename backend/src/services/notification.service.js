@@ -1,4 +1,5 @@
 import { prisma } from '../lib/prisma.js';
+import { dispatchToTeamChannels } from './channel/channelNotification.service.js';
 
 // Real in-app notifications, replacing the derived list the bell used to
 // compute client-side (which had no read state, so it could never be
@@ -36,6 +37,7 @@ export async function notifyUser(userId, { type, title, body = null, link = null
 // contact opted out, wallet running low).
 export async function notifyWorkspace(workspaceId, { type, title, body = null, link = null, meta = null }) {
   if (!workspaceId || !title) return null;
+  dispatchToTeamChannels(workspaceId, { title, body, link, meta }).catch(() => {});
   return prisma.notification.create({
     data: { workspaceId, userId: null, type, title, body, link, meta: meta ?? undefined },
   });
