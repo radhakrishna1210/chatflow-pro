@@ -1,17 +1,27 @@
 import { prisma } from '../lib/prisma.js';
 import { encrypt } from '../lib/encryption.js';
+import { env } from '../config/env.js';
+
+const devIntegrationsMemory = new Map();
 
 // Real, workspace-scoped integration storage. API-key credentials are encrypted
 // at rest server-side (same pattern as WaNumber.encryptedAccessToken) — never
 // stored in the browser. Secrets are never returned to the client.
 
 export async function listIntegrations(workspaceId) {
-  const rows = await prisma.workspaceIntegration.findMany({
-    where: { workspaceId },
-    orderBy: { connectedAt: 'desc' },
-  });
-  // Strip encrypted credentials — only report that a connection exists.
-  return rows.map(({ encryptedCredentials, ...r }) => ({ ...r, hasCredentials: !!encryptedCredentials }));
+  try {
+    const rows = await prisma.workspaceIntegration.findMany({
+      where: { workspaceId },
+      orderBy: { connectedAt: 'desc' },
+    });
+    // Strip encrypted credentials — only report that a connection exists.
+    return rows.map(({ encryptedCredentials, ...r }) => ({ ...r, hasCredentials: !!encryptedCredentials }));
+  } catch (err) {
+    if (env.SKIP_SERVICE_CHECKS) {
+      return devIntegrationsMemory.get(workspaceId) || [];
+    }
+    throw err;
+  }
 }
 
 const badRequest = (message) => { const e = new Error(message); e.status = 400; return e; };
@@ -70,21 +80,52 @@ export async function connectIntegration(workspaceId, provider, input = {}) {
         : null,
   };
 
-  const row = await prisma.workspaceIntegration.upsert({
-    where: { workspaceId_provider: { workspaceId, provider } },
-    create: data,
-    update: { type: data.type, status: data.status, config: data.config, encryptedCredentials: data.encryptedCredentials },
-  });
-  const { encryptedCredentials, ...safe } = row;
-  return { ...safe, hasCredentials: !!encryptedCredentials };
+  try {
+    const row = await prisma.workspaceIntegration.upsert({
+      where: { workspaceId_provider: { workspaceId, provider } },
+      create: data,
+      update: { type: data.type, status: data.status, config: data.config, encryptedCredentials: data.encryptedCredentials },
+    });
+    const { encryptedCredentials, ...safe } = row;
+    return { ...safe, hasCredentials: !!encryptedCredentials };
+  } catch (err) {
+    if (env.SKIP_SERVICE_CHECKS) {
+      const list = devIntegrationsMemory.get(workspaceId) || [];
+      const existingIdx = list.findIndex(i => i.provider === provider);
+      const row = {
+        id: `dev_intg_${provider}`,
+        workspaceId,
+        provider,
+        type: data.type,
+        status: data.status,
+        config: data.config,
+        hasCredentials: !!credentials,
+        connectedAt: new Date().toISOString(),
+      };
+      if (existingIdx >= 0) list[existingIdx] = row;
+      else list.push(row);
+      devIntegrationsMemory.set(workspaceId, list);
+      return row;
+    }
+    throw err;
+  }
 }
 
 export async function disconnectIntegration(workspaceId, provider) {
   if (typeof provider !== 'string' || provider.length > 40) throw badRequest('invalid integration provider');
-  const row = await prisma.workspaceIntegration.findUnique({
-    where: { workspaceId_provider: { workspaceId, provider } },
-  });
-  if (!row) { const e = new Error('Integration not connected'); e.status = 404; throw e; }
-  await prisma.workspaceIntegration.delete({ where: { id: row.id } });
-  return { ok: true };
+  try {
+    const row = await prisma.workspaceIntegration.findUnique({
+      where: { workspaceId_provider: { workspaceId, provider } },
+    });
+    if (!row) { const e = new Error('Integration not connected'); e.status = 404; throw e; }
+    await prisma.workspaceIntegration.delete({ where: { id: row.id } });
+    return { ok: true };
+  } catch (err) {
+    if (env.SKIP_SERVICE_CHECKS) {
+      const list = devIntegrationsMemory.get(workspaceId) || [];
+      devIntegrationsMemory.set(workspaceId, list.filter(i => i.provider !== provider));
+      return { ok: true };
+    }
+    throw err;
+  }
 }

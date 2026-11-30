@@ -32,6 +32,19 @@ const INTEGRATION_PRICING = {
   'judge-me': 'paid',
   calendly: 'paid',
   wafeq: 'paid',
+  msg91: 'free',
+  sendgrid: 'free',
+  'amazon-ses': 'free',
+  resend: 'free',
+  slack: 'free',
+  'ms-teams': 'free',
+  'google-chat': 'free',
+  telegram: 'free',
+  discord: 'free',
+  mattermost: 'free',
+  gupshup: 'free',
+  interakt: 'free',
+  wati: 'free',
 };
 
 // The generic OAuth flow (oauthStart/oauthCallback) is keyed by the backend

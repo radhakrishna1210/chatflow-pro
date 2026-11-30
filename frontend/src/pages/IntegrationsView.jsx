@@ -200,6 +200,97 @@ const INTEGRATIONS = [
     actions: ['Know More', 'Connect'],
     videoQuery: 'Wafeq WhatsApp accounting integration',
   },
+  {
+    id: 'msg91', name: 'MSG91 (SMS)', pricing: 'free', category: 'SMS Provider',
+    description: 'Send transactional SMS, OTPs, and fallback messages when WhatsApp 24-hr session window is expired',
+    features: ['Instant fallback SMS on WhatsApp timeout', 'DLT-compliant template dispatch', 'Global and Indian mobile delivery'],
+    actions: ['Connect'],
+    videoQuery: 'MSG91 SMS integration tutorial',
+  },
+  {
+    id: 'sendgrid', name: 'SendGrid', pricing: 'free', category: 'Email Provider',
+    description: 'Cloud-based transactional email delivery for team invites, password resets, and customer notifications',
+    features: ['High inbox deliverability', 'Transactional OTP & invoice emails', 'Webhook bounce & open tracking'],
+    actions: ['Connect'],
+    videoQuery: 'SendGrid email integration tutorial',
+  },
+  {
+    id: 'amazon-ses', name: 'Amazon SES', pricing: 'free', category: 'Email Provider',
+    description: 'Cost-effective, enterprise-scale transactional and marketing email delivery powered by AWS',
+    features: ['High-volume sending at low cost', 'IAM-secured credentials', 'Multi-region AWS support'],
+    actions: ['Connect'],
+    videoQuery: 'Amazon SES email setup tutorial',
+  },
+  {
+    id: 'resend', name: 'Resend', pricing: 'free', category: 'Email Provider',
+    description: 'Modern developer-first email platform for clean transactional notifications and customer alerts',
+    features: ['Instant email delivery', 'Modern REST API integration', 'High-converting HTML email formatting'],
+    actions: ['Connect'],
+    videoQuery: 'Resend email integration tutorial',
+  },
+  {
+    id: 'slack', name: 'Slack', pricing: 'free', category: 'Team Collaboration',
+    description: 'Post real-time notifications to team channels on new WhatsApp leads, form orders, and low wallet balances',
+    features: ['Instant channel notifications', 'Rich Block Kit formatted cards', 'Direct link to chat & customer record'],
+    actions: ['Connect'],
+    videoQuery: 'Slack incoming webhook integration tutorial',
+  },
+  {
+    id: 'ms-teams', name: 'Microsoft Teams', pricing: 'free', category: 'Team Collaboration',
+    description: 'Send rich Adaptive Card alerts into Microsoft Teams channels for sales updates and agent takeover requests',
+    features: ['Teams Incoming Webhook integration', 'Adaptive Cards with action buttons', 'Real-time sales & support alerts'],
+    actions: ['Connect'],
+    videoQuery: 'Microsoft Teams incoming webhook tutorial',
+  },
+  {
+    id: 'google-chat', name: 'Google Chat', pricing: 'free', category: 'Team Collaboration',
+    description: 'Post rich card notifications to Google Chat Spaces on new leads, order updates, and chat takeover requests',
+    features: ['Google Chat Webhook integration', 'Card v2 format with clickable action buttons', 'Real-time sales & support alerts'],
+    actions: ['Connect'],
+    videoQuery: 'Google Chat incoming webhook tutorial',
+  },
+  {
+    id: 'telegram', name: 'Telegram', pricing: 'free', category: 'Team Collaboration',
+    description: 'Deliver real-time team alerts and customer lead notifications directly to your Telegram groups or channels',
+    features: ['Telegram Bot API integration', 'Group and channel alert dispatch', 'Instant mobile notifications'],
+    actions: ['Connect'],
+    videoQuery: 'Telegram bot notifications tutorial',
+  },
+  {
+    id: 'discord', name: 'Discord', pricing: 'free', category: 'Team Collaboration',
+    description: 'Post rich embed notifications to Discord server channels for new orders, customer chats, and system alerts',
+    features: ['Discord Webhook integration', 'Rich embed cards with direct links', 'Instant team notifications'],
+    actions: ['Connect'],
+    videoQuery: 'Discord incoming webhook tutorial',
+  },
+  {
+    id: 'mattermost', name: 'Mattermost', pricing: 'free', category: 'Team Collaboration',
+    description: 'Send self-hosted, enterprise-secure channel notifications to your Mattermost team workspace',
+    features: ['Mattermost Incoming Webhook integration', 'Formatted Markdown channel alerts', 'Self-hosted & cloud support'],
+    actions: ['Connect'],
+    videoQuery: 'Mattermost webhook integration tutorial',
+  },
+  {
+    id: 'gupshup', name: 'Gupshup', pricing: 'free', category: 'SMS & WhatsApp',
+    description: 'Enterprise WhatsApp Messaging API and high-volume transactional SMS gateway for customer communication',
+    features: ['Enterprise WhatsApp API', 'High-volume transactional SMS & OTPs', 'DLT and international template delivery'],
+    actions: ['Connect'],
+    videoQuery: 'Gupshup WhatsApp API integration tutorial',
+  },
+  {
+    id: 'interakt', name: 'Interakt', pricing: 'free', category: 'WhatsApp CRM',
+    description: 'Sync leads, contacts, and trigger automated WhatsApp notification campaigns via Interakt WhatsApp CRM',
+    features: ['Contact and lead event tracking', 'Automated WhatsApp template dispatch', 'Full customer journey syncing'],
+    actions: ['Connect'],
+    videoQuery: 'Interakt WhatsApp CRM API tutorial',
+  },
+  {
+    id: 'wati', name: 'WATI', pricing: 'free', category: 'WhatsApp CRM',
+    description: 'Broadcast WhatsApp template messages and sync team inbox customer conversations using WATI Gateway API',
+    features: ['WATI Gateway API integration', 'Template broadcast dispatch', 'Team inbox contact synchronization'],
+    actions: ['Connect'],
+    videoQuery: 'WATI WhatsApp API integration tutorial',
+  },
 ];
 
 // ─── Connect configuration per integration ───────────────────────────────────
@@ -231,6 +322,102 @@ const CONNECT_CONFIG = {
   'judge-me':         { type: 'apikey',  fields: [{ key: 'private_token', label: 'Private Token', placeholder: 'Your Judge.me private token' }, { key: 'shop_domain', label: 'Shop Domain', placeholder: 'yourstore.myshopify.com' }] },
   'calendly':         { type: 'oauth',   provider: 'Calendly' },
   'wafeq':            { type: 'apikey',  fields: [{ key: 'api_key', label: 'API Key', placeholder: 'Your Wafeq API key' }, { key: 'organisation_id', label: 'Organisation ID', placeholder: 'wfq_org_xxxxxx' }] },
+  'msg91': {
+    type: 'apikey',
+    fields: [
+      { key: 'auth_key', label: 'Auth Key', placeholder: 'Enter your MSG91 Auth Key', password: true },
+      { key: 'sender_id', label: 'Sender ID (Header)', placeholder: 'e.g. SVANNT (6 alphanumeric chars)' },
+      { key: 'flow_id', label: 'Flow ID (Template)', placeholder: 'e.g. 64b8a1c90...' },
+      { key: 'dlt_te_id', label: 'DLT Template ID (India)', placeholder: '1107xxxxxxxxxxxx (Optional)' },
+    ],
+  },
+  'sendgrid': {
+    type: 'apikey',
+    fields: [
+      { key: 'api_key', label: 'SendGrid API Key', placeholder: 'SG.xxxxxxxxxxxxxxxxxxxx', password: true },
+      { key: 'from_email', label: 'Verified Sender Email', placeholder: 'notifications@yourdomain.com' },
+      { key: 'from_name', label: 'Sender Name', placeholder: 'Svann Alerts' },
+    ],
+  },
+  'amazon-ses': {
+    type: 'apikey',
+    fields: [
+      { key: 'access_key_id', label: 'AWS Access Key ID', placeholder: 'AKIAxxxxxxxxxxxxxxxx' },
+      { key: 'secret_access_key', label: 'AWS Secret Access Key', placeholder: 'Enter your secret access key', password: true },
+      { key: 'region', label: 'AWS Region', placeholder: 'e.g. ap-south-1, us-east-1' },
+      { key: 'from_email', label: 'Verified From Email / Domain', placeholder: 'alerts@yourdomain.com' },
+    ],
+  },
+  'resend': {
+    type: 'apikey',
+    fields: [
+      { key: 'api_key', label: 'Resend API Key', placeholder: 're_xxxxxxxxxxxxxxxxxxxx', password: true },
+      { key: 'from_email', label: 'From Email Address', placeholder: 'alerts@yourdomain.com' },
+    ],
+  },
+  'slack': {
+    type: 'apikey',
+    fields: [
+      { key: 'webhook_url', label: 'Slack Incoming Webhook URL', placeholder: 'https://hooks.slack.com/services/T00/B00/XXXX', password: true },
+      { key: 'channel_name', label: 'Channel Name', placeholder: '#whatsapp-leads (for reference)' },
+    ],
+  },
+  'ms-teams': {
+    type: 'apikey',
+    fields: [
+      { key: 'webhook_url', label: 'Teams Incoming Webhook URL', placeholder: 'https://xxx.webhook.office.com/webhookb2/...', password: true },
+      { key: 'channel_name', label: 'Teams Channel', placeholder: 'General (for reference)' },
+    ],
+  },
+  'google-chat': {
+    type: 'apikey',
+    fields: [
+      { key: 'webhook_url', label: 'Google Chat Webhook URL', placeholder: 'https://chat.googleapis.com/v1/spaces/.../messages?key=...&token=...', password: true },
+      { key: 'space_name', label: 'Space Name', placeholder: 'Alerts Space (for reference)' },
+    ],
+  },
+  'telegram': {
+    type: 'apikey',
+    fields: [
+      { key: 'bot_token', label: 'Telegram Bot Token', placeholder: '1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ', password: true },
+      { key: 'chat_id', label: 'Chat ID / Channel ID', placeholder: 'e.g. -100123456789 or @channelname' },
+    ],
+  },
+  'discord': {
+    type: 'apikey',
+    fields: [
+      { key: 'webhook_url', label: 'Discord Webhook URL', placeholder: 'https://discord.com/api/webhooks/...', password: true },
+      { key: 'channel_name', label: 'Channel Name', placeholder: '#alerts (for reference)' },
+    ],
+  },
+  'mattermost': {
+    type: 'apikey',
+    fields: [
+      { key: 'webhook_url', label: 'Mattermost Incoming Webhook URL', placeholder: 'https://mattermost.yourdomain.com/hooks/...', password: true },
+      { key: 'channel_name', label: 'Channel Name', placeholder: 'town-square (Optional)' },
+    ],
+  },
+  'gupshup': {
+    type: 'apikey',
+    fields: [
+      { key: 'api_key', label: 'Gupshup API Key', placeholder: 'Enter your Gupshup API Key', password: true },
+      { key: 'app_name', label: 'Gupshup App Name', placeholder: 'e.g. MyWhatsAppApp' },
+      { key: 'source', label: 'Sender Phone Number', placeholder: 'e.g. 919876543210 (with country code)' },
+    ],
+  },
+  'interakt': {
+    type: 'apikey',
+    fields: [
+      { key: 'api_key', label: 'Interakt Secret API Key', placeholder: 'Enter your Interakt Secret API Key', password: true },
+    ],
+  },
+  'wati': {
+    type: 'apikey',
+    fields: [
+      { key: 'api_endpoint', label: 'WATI API Endpoint URL', placeholder: 'https://live-server-XXXXX.wati.io' },
+      { key: 'access_token', label: 'WATI Access Token (Bearer)', placeholder: 'Enter your WATI Access Token', password: true },
+    ],
+  },
 };
 
 const CATEGORIES = ['All', ...Array.from(new Set(INTEGRATIONS.map(i => i.category)))];
@@ -331,9 +518,32 @@ function ConnectModal({ intg, onClose, onSave }) {
   const cfg = CONNECT_CONFIG[intg.id] || { type: 'info', message: 'Contact support to enable this integration.' };
   const [values, setValues] = useState({});
   const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [testFeedback, setTestFeedback] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const setField = (key, val) => setValues(v => ({ ...v, [key]: val }));
+  const setField = (key, val) => {
+    setValues(v => ({ ...v, [key]: val }));
+    if (testFeedback) setTestFeedback(null);
+  };
+
+  const handleTest = async () => {
+    setTesting(true);
+    setTestFeedback(null);
+    try {
+      const res = await wFetch(`/integrations/${encodeURIComponent(intg.id)}/test`, {
+        method: 'POST',
+        body: JSON.stringify({ credentials: values }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.reason || data.error || 'Connection check failed');
+      setTestFeedback({ ok: true, message: data.message || 'Connection verified successfully!' });
+    } catch (err) {
+      setTestFeedback({ ok: false, message: err.message });
+    } finally {
+      setTesting(false);
+    }
+  };
 
   const wUrl = webhookUrl();
 
@@ -403,6 +613,13 @@ function ConnectModal({ intg, onClose, onSave }) {
 
         {/* Body */}
         <div style={{ padding: 20, overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+          {testFeedback && (
+            <div style={{ padding: '10px 14px', borderRadius: 8, background: testFeedback.ok ? 'rgba(var(--accent-rgb),0.08)' : 'rgba(239,68,68,0.1)', border: `1px solid ${testFeedback.ok ? 'var(--gbd)' : 'rgba(239,68,68,0.3)'}`, color: testFeedback.ok ? 'var(--green)' : '#f87171', fontSize: 12.5, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <I n={testFeedback.ok ? 'checkc' : 'alertc'} s={15} c={testFeedback.ok ? 'var(--green)' : '#f87171'} />
+              <span>{testFeedback.message}</span>
+            </div>
+          )}
 
           {cfg.type === 'apikey' && (
             <>
@@ -481,7 +698,16 @@ function ConnectModal({ intg, onClose, onSave }) {
         </div>
 
         {/* Footer */}
-        <div style={{ padding: '14px 20px', borderTop: '1px solid var(--bd)', display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+        <div style={{ padding: '14px 20px', borderTop: '1px solid var(--bd)', display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center' }}>
+          {cfg.type === 'apikey' && (
+            <button
+              onClick={handleTest}
+              type="button"
+              disabled={testing || saving}
+              style={{ marginRight: 'auto', padding: '8px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.06)', border: '1px solid var(--bd)', color: 'var(--t1)', fontSize: 12.5, fontWeight: 600, cursor: testing ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+              {testing ? 'Testing…' : 'Test Connection'}
+            </button>
+          )}
           <button onClick={onClose} style={{ padding: '8px 16px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', border: '1px solid var(--bd)', color: 'var(--t2)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
             Cancel
           </button>
